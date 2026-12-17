@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="./style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pen</title>
+  </head>
+  <body>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Лапа Надежды — приют для собак</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#070b14;--bg2:#0d1424;--card:#121a2e;--card2:#182238;--border:#22304e;--text:#e6edf7;--muted:#8fa3c4;--accent:#4fc3f7;--accent2:#7c4dff;--gold:#ffd54f;--red:#ff4d6d;--green:#4ade80}
+html{scroll-behavior:smooth}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;position:relative}
+body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 20% 0%,rgba(79,195,247,.13),transparent 55%),radial-gradient(ellipse at 85% 10%,rgba(124,77,255,.13),transparent 55%),radial-gradient(ellipse at 50% 110%,rgba(255,77,109,.10),transparent 55%)}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:500}
+header{position:sticky;top:0;z-index:200;background:rgba(7,11,20,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+.garland{position:relative;height:30px;display:flex;justify-content:space-around;align-items:flex-start;padding:0 8px;overflow:hidden}
+.garland::before{content:'';position:absolute;top:6px;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(120,140,180,.55),transparent)}
+.bulb{width:9px;height:13px;border-radius:50% 50% 40% 40%;margin-top:8px;animation:blink 2.4s infinite ease-in-out}
+@keyframes blink{0%,100%{opacity:1;box-shadow:0 0 14px 4px currentColor}50%{opacity:.4;box-shadow:0 0 4px 1px currentColor}}
+.nav-wrap{display:flex;align-items:center;justify-content:space-between;padding:10px 24px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text)}
+.logo-img{width:40px;height:40px;object-fit:contain;border-radius:10px;filter:drop-shadow(0 0 8px rgba(79,195,247,.5));display:block}
+.logo-svg{width:38px;height:38px;filter:drop-shadow(0 0 8px rgba(79,195,247,.5))}
+.logo-text b{display:block;font-size:17px;letter-spacing:.5px;line-height:1.1}
+.logo-text span{font-size:11px;color:var(--muted);letter-spacing:1px;text-transform:uppercase}
+nav{display:flex;gap:26px}
+nav a{color:var(--muted);text-decoration:none;font-size:14px;font-weight:500;transition:.2s;position:relative}
+nav a:hover{color:var(--text)}
+nav a::after{content:'';position:absolute;left:0;bottom:-4px;width:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:.25s;border-radius:2px}
+nav a:hover::after{width:100%}
+#accountBtn{display:flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--accent),var(--accent2));border:none;color:#fff;font-weight:600;font-size:14px;padding:9px 18px;border-radius:10px;cursor:pointer;transition:.2s;font-family:inherit}
+#accountBtn:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(79,195,247,.35)}
+#accountBtn.logged{background:var(--card2);border:1px solid var(--border);color:var(--text)}
+.acc-avatar{width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff}
+main{position:relative;z-index:1}
+section{padding:70px 24px}
+.container{max-width:1120px;margin:0 auto}
+.section-title{font-size:30px;text-align:center;margin-bottom:12px;letter-spacing:.3px}
+.section-sub{text-align:center;color:var(--muted);margin-bottom:44px;font-size:15px}
+.hero{text-align:center;padding:90px 24px 70px;position:relative;z-index:1}
+.hero-badge{display:inline-block;font-size:13px;letter-spacing:1.5px;color:var(--gold);border:1px solid rgba(255,213,79,.35);padding:7px 18px;border-radius:30px;margin-bottom:26px;background:rgba(255,213,79,.06)}
+.hero h1{font-size:clamp(34px,5.5vw,58px);line-height:1.1;letter-spacing:-.5px;margin-bottom:22px}
+.hero h1 span{background:linear-gradient(120deg,var(--accent),var(--accent2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:560px;margin:0 auto 36px;color:var(--muted);font-size:16px;line-height:1.65}
+.hero-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 26px;border-radius:11px;font-weight:600;font-size:15px;text-decoration:none;cursor:pointer;border:none;font-family:inherit;transition:.22s}
+.btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;box-shadow:0 8px 24px rgba(79,195,247,.28)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(79,195,247,.4)}
+.btn-ghost{background:rgba(255,255,255,.04);color:var(--text);border:1px solid var(--border)}
+.btn-ghost:hover{background:rgba(255,255,255,.08);border-color:var(--accent)}
+.btn-small{padding:9px 16px;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;max-width:900px;margin:0 auto}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:26px 20px;text-align:center;transition:.25s}
+.stat:hover{border-color:rgba(79,195,247,.4);transform:translateY(-3px)}
+.stat .num{font-size:34px;font-weight:800;letter-spacing:-1px;background:linear-gradient(120deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat .lbl{color:var(--muted);font-size:13px;margin-top:6px}
+.dogs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.dog-card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:24px;text-align:center;transition:.25s;position:relative;overflow:hidden}
+.dog-card::before{content:'';position:absolute;top:-40%;right:-40%;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(79,195,247,.13),transparent 70%);transition:.3s}
+.dog-card:hover{border-color:rgba(79,195,247,.45);transform:translateY(-4px)}
+.dog-card:hover::before{top:-30%;right:-30%}
+
+/* ===== ФОТО ПИТОМЦА (с fallback-эмодзи) ===== */
+.dog-photo{
+  width:120px;height:120px;margin:0 auto 16px;border-radius:50%;
+  background:linear-gradient(135deg,var(--card2),var(--bg2));
+  border:2px solid var(--border);position:relative;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+  transition:border-color .25s,transform .25s;
+}
+.dog-card:hover .dog-photo{border-color:var(--accent);transform:scale(1.04)}
+.dog-photo img{
+  width:100%;height:100%;object-fit:cover;display:block;
+}
+.dog-photo .dog-emoji-fallback{
+  position:absolute;inset:0;display:none;
+  align-items:center;justify-content:center;font-size:56px;
+}
+
+.dog-card h3{font-size:19px;margin-bottom:4px}
+.dog-meta{color:var(--muted);font-size:13px;margin-bottom:12px}
+.dog-card p{color:var(--muted);font-size:14px;line-height:1.55;margin-bottom:18px}
+.help-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.help-card{background:linear-gradient(160deg,var(--card),var(--bg2));border:1px solid var(--border);border-radius:18px;padding:30px 24px;transition:.25s;cursor:pointer;position:relative;overflow:hidden}
+.help-card:hover{border-color:rgba(124,77,255,.55);transform:translateY(-4px)}
+.help-icon{font-size:36px;margin-bottom:16px;position:relative;z-index:1}
+.help-card h3{font-size:18px;margin-bottom:10px;position:relative;z-index:1}
+.help-card p{color:var(--muted);font-size:14px;line-height:1.6;position:relative;z-index:1}
+.help-card::before{content:'';position:absolute;inset:0;background:radial-gradient(circle 140px at var(--mx,50%) var(--my,50%),rgba(79,195,247,.22),transparent 70%);opacity:0;transition:opacity .3s;pointer-events:none;z-index:0}
+.help-card:hover::before{opacity:1}
+.help-card::after{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.08),transparent);transition:left .7s;pointer-events:none;z-index:0}
+.help-card:hover::after{left:100%}
+.help-card-arrow{position:absolute;bottom:16px;right:20px;font-size:20px;color:var(--accent);opacity:0;transform:translateX(-10px);transition:all .3s;pointer-events:none;z-index:1}
+.help-card:hover .help-card-arrow{opacity:1;transform:translateX(0)}
+.ny-banner{max-width:900px;margin:0 auto;text-align:center;background:linear-gradient(135deg,rgba(255,213,79,.10),rgba(255,77,109,.10));border:1px solid rgba(255,213,79,.35);border-radius:22px;padding:44px 28px;position:relative;overflow:hidden}
+.ny-banner::after{content:'❄';position:absolute;font-size:180px;color:rgba(255,255,255,.03);top:-30px;right:-10px;pointer-events:none}
+.ny-banner h2{font-size:26px;margin-bottom:12px;color:var(--gold)}
+.ny-banner p{color:var(--muted);font-size:15px;line-height:1.6;max-width:560px;margin:0 auto 24px}
+.support-box{max-width:720px;margin:0 auto;text-align:center;background:var(--card);border:1px solid var(--border);border-radius:20px;padding:44px 28px}
+.support-box h2{font-size:24px;margin-bottom:12px}
+.support-box p{color:var(--muted);font-size:15px;line-height:1.6;margin-bottom:26px}
+footer{border-top:1px solid var(--border);padding:44px 24px;position:relative;z-index:1;background:rgba(13,20,36,.6)}
+.footer-inner{max-width:1120px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.footer-inner .logo-img{width:32px;height:32px}
+.footer-inner .logo-svg{width:30px;height:30px}
+.footer-copy{color:var(--muted);font-size:13px}
+.footer-links{display:flex;gap:20px}
+.footer-links a{color:var(--muted);font-size:13px;text-decoration:none;transition:.2s}
+.footer-links a:hover{color:var(--accent)}
+.modal-overlay{position:fixed;inset:0;z-index:1000;background:rgba(4,7,14,.75);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:20px}
+.modal-overlay.open{display:flex}
+.modal{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:32px;width:100%;max-width:480px;position:relative;animation:pop .25s ease;max-height:92vh;overflow-y:auto}
+.modal.modal-wide{max-width:600px}
+@keyframes pop{from{opacity:0;transform:scale(.95) translateY(10px)}to{opacity:1;transform:none}}
+.modal-close{position:absolute;top:14px;right:14px;width:32px;height:32px;border-radius:9px;border:1px solid var(--border);background:var(--bg2);color:var(--muted);cursor:pointer;font-size:14px;transition:.2s;z-index:2}
+.modal-close:hover{color:var(--text);border-color:var(--accent)}
+.auth-tabs{display:flex;gap:6px;margin-bottom:22px;background:var(--bg2);padding:5px;border-radius:11px}
+.auth-tabs button{flex:1;padding:9px;border:none;background:transparent;color:var(--muted);font-weight:600;font-size:14px;border-radius:8px;cursor:pointer;transition:.2s;font-family:inherit}
+.auth-tabs button.active{background:var(--card2);color:var(--text);box-shadow:0 2px 8px rgba(0,0,0,.3)}
+#authContent h2{font-size:21px;margin-bottom:20px}
+label{display:block;font-size:13px;color:var(--muted);margin-bottom:14px}
+label input,label select,label textarea{display:block;width:100%;margin-top:6px;padding:11px 13px;background:var(--bg2);border:1px solid var(--border);border-radius:10px;color:var(--text);font-size:14px;outline:none;transition:.2s;font-family:inherit;resize:vertical}
+label input:focus,label select:focus,label textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(79,195,247,.15)}
+#authForm .btn,#petForm .btn{width:100%;justify-content:center;margin-top:6px}
+.small{font-size:12px;margin-top:16px;text-align:center}
+.profile{text-align:center}
+.avatar{width:76px;height:76px;border-radius:50%;margin:0 auto 14px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:700;color:#fff;box-shadow:0 8px 24px rgba(79,195,247,.3)}
+.profile h2{font-size:22px;margin-bottom:4px}
+.profile .muted{color:var(--muted);font-size:13px}
+.profile-stats{display:flex;justify-content:center;gap:22px;margin:24px 0}
+.profile-stats div{text-align:center}
+.profile-stats b{display:block;font-size:20px;color:var(--accent)}
+.profile-stats span{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+.profile .btn{width:100%;justify-content:center}
+.chat-fab{position:fixed;bottom:24px;right:24px;z-index:900;width:58px;height:58px;border-radius:50%;border:none;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-size:24px;cursor:pointer;box-shadow:0 8px 26px rgba(79,195,247,.4);transition:.22s}
+.chat-fab:hover{transform:scale(1.07)}
+.chat-panel{position:fixed;bottom:96px;right:24px;z-index:900;width:340px;max-width:calc(100vw - 40px);height:460px;max-height:calc(100vh - 130px);background:var(--card);border:1px solid var(--border);border-radius:18px;display:none;flex-direction:column;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.55)}
+.chat-panel.open{display:flex;animation:pop .22s ease}
+.chat-header{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border-bottom:1px solid var(--border);background:var(--card2)}
+.chat-header b{font-size:15px;display:block}
+.chat-header .online{font-size:11px;color:var(--green);display:flex;align-items:center;gap:5px}
+.chat-header .online::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green)}
+.chat-header button{background:transparent;border:none;color:var(--muted);font-size:16px;cursor:pointer;transition:.2s}
+.chat-header button:hover{color:var(--text)}
+.chat-messages{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.chat-messages::-webkit-scrollbar{width:6px}
+.chat-messages::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+.msg{max-width:80%;padding:10px 14px;border-radius:14px;font-size:13.5px;line-height:1.45;animation:msgIn .2s ease;word-wrap:break-word}
+@keyframes msgIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.msg.bot{align-self:flex-start;background:var(--card2);border:1px solid var(--border);border-bottom-left-radius:4px}
+.msg.user{align-self:flex-end;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border-bottom-right-radius:4px}
+.msg.admin{align-self:flex-start;background:linear-gradient(135deg,#4ade80,#16a34a);color:#fff;border-bottom-left-radius:4px}
+.msg .ts{font-size:10px;opacity:.6;display:block;margin-top:3px}
+.chat-input{display:flex;gap:8px;padding:12px;border-top:1px solid var(--border);background:var(--card2)}
+.chat-input input{flex:1;padding:10px 13px;border-radius:10px;background:var(--bg2);border:1px solid var(--border);color:var(--text);font-size:13.5px;outline:none;font-family:inherit}
+.chat-input input:focus{border-color:var(--accent)}
+.chat-input button{width:42px;border-radius:10px;border:none;cursor:pointer;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-size:15px;transition:.2s}
+.chat-input button:hover{transform:scale(1.05)}
+.toast{position:fixed;bottom:100px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--card2);border:1px solid var(--border);padding:13px 22px;border-radius:12px;font-size:14px;opacity:0;transition:.3s;z-index:1100;pointer-events:none;box-shadow:0 12px 30px rgba(0,0,0,.5);max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.help-modal-overlay{position:fixed;inset:0;z-index:1500;background:rgba(4,7,14,.85);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:20px;opacity:0;transition:opacity .3s ease}
+.help-modal-overlay.open{display:flex;opacity:1}
+.help-modal{position:relative;background:linear-gradient(160deg,var(--card) 0%,var(--bg2) 100%);border:1px solid var(--border);border-radius:24px;padding:36px 32px;width:100%;max-width:560px;max-height:90vh;overflow-y:auto;transform:scale(.8) translateY(30px) rotate(-1deg);opacity:0;transition:transform .45s cubic-bezier(.34,1.56,.64,1),opacity .3s ease;box-shadow:0 30px 80px rgba(0,0,0,.7),0 0 0 1px rgba(79,195,247,.15),0 0 60px rgba(79,195,247,.15)}
+.help-modal-overlay.open .help-modal{transform:scale(1) translateY(0) rotate(0);opacity:1}
+.help-modal::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent2),var(--gold),var(--accent));background-size:200% 100%;animation:shimmer 3s linear infinite;border-radius:24px 24px 0 0}
+@keyframes shimmer{0%{background-position:0% 0}100%{background-position:200% 0}}
+.help-modal-icon{width:90px;height:90px;margin:0 auto 22px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-size:46px;box-shadow:0 12px 40px rgba(79,195,247,.5),inset 0 0 0 3px rgba(255,255,255,.1)}
+.help-modal-icon.animate{animation:iconBounce .9s cubic-bezier(.34,1.56,.64,1) both}
+@keyframes iconBounce{0%{transform:scale(0) rotate(-180deg)}70%{transform:scale(1.15) rotate(10deg)}100%{transform:scale(1) rotate(0)}}
+.help-modal h2{text-align:center;font-size:24px;margin-bottom:8px;background:linear-gradient(120deg,var(--accent),var(--accent2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.help-modal-sub{text-align:center;color:var(--muted);font-size:14px;margin-bottom:26px}
+.help-modal-list{list-style:none;margin:0 0 26px;padding:0}
+.help-modal-list li{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;margin-bottom:10px;background:rgba(79,195,247,.06);border:1px solid rgba(79,195,247,.18);border-radius:12px;font-size:14px;line-height:1.5;opacity:0;transform:translateX(-30px);animation:listSlide .55s cubic-bezier(.34,1.56,.64,1) forwards}
+.help-modal-list li:nth-child(1){animation-delay:.25s}
+.help-modal-list li:nth-child(2){animation-delay:.35s}
+.help-modal-list li:nth-child(3){animation-delay:.45s}
+.help-modal-list li:nth-child(4){animation-delay:.55s}
+.help-modal-list li:nth-child(5){animation-delay:.65s}
+@keyframes listSlide{to{opacity:1;transform:translateX(0)}}
+.help-modal-list li::before{content:'✓';color:var(--green);font-weight:700;flex-shrink:0;font-size:15px}
+.help-modal-btn{display:block;width:100%;padding:15px;border:none;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;transition:all .25s;animation:btnPulse 2.2s ease-in-out infinite}
+@keyframes btnPulse{0%,100%{box-shadow:0 8px 24px rgba(79,195,247,.35)}50%{box-shadow:0 8px 40px rgba(124,77,255,.6)}}
+.help-modal-btn:hover{transform:translateY(-2px);box-shadow:0 14px 40px rgba(79,195,247,.6)}
+#adminPanel{position:fixed;inset:0;z-index:2000;background:var(--bg);padding:24px;overflow-y:auto;display:none}
+#adminPanel.open{display:block}
+.admin-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;max-width:1000px;margin-left:auto;margin-right:auto}
+.admin-header h2{font-size:22px;color:var(--gold)}
+.admin-header button{background:var(--card);border:1px solid var(--border);color:var(--text);padding:9px 18px;border-radius:10px;cursor:pointer;font-family:inherit;font-size:14px}
+.admin-header button:hover{border-color:var(--accent)}
+.admin-wrap{max-width:1000px;margin:0 auto}
+.admin-tabs{display:flex;gap:8px;margin-bottom:20px}
+.admin-tabs button{padding:10px 20px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--muted);cursor:pointer;font-family:inherit;font-size:14px;font-weight:600}
+.admin-tabs button.active{background:var(--card2);color:var(--text);border-color:var(--accent)}
+.admin-list{display:flex;flex-direction:column;gap:12px}
+.admin-item{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px}
+.admin-item-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:12px;color:var(--muted)}
+.admin-item-head b{color:var(--accent);font-size:13px}
+.admin-item-body{font-size:14px;line-height:1.5;margin-bottom:12px;white-space:pre-wrap;word-wrap:break-word}
+.admin-reply{display:flex;gap:8px}
+.admin-reply input{flex:1;padding:10px 13px;border-radius:10px;background:var(--bg2);border:1px solid var(--border);color:var(--text);font-size:13.5px;outline:none;font-family:inherit}
+.admin-reply input:focus{border-color:var(--accent)}
+.admin-reply button{padding:10px 18px;border-radius:10px;border:none;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-weight:600;cursor:pointer;font-family:inherit;font-size:13px}
+.admin-empty{text-align:center;padding:40px;color:var(--muted);font-size:14px}
+@media(max-width:760px){nav{display:none}.nav-wrap{padding:10px 16px}section{padding:50px 16px}.hero{padding:60px 16px 40px}.footer-inner{flex-direction:column;text-align:center}.chat-panel{right:12px;bottom:88px}.chat-fab{right:16px;bottom:16px}.modal{padding:24px}.help-modal{padding:28px 22px}.dog-photo{width:100px;height:100px}.dog-photo .dog-emoji-fallback{font-size:46px}}
+</style>
+</head>
+<body>
+
+<canvas id="snow"></canvas>
+
+<header>
+  <div class="garland" id="garland"></div>
+  <div class="nav-wrap">
+
+    <!-- ==== ЛОГОТИП ==== -->
+    <a href="#" class="logo">
+      <img src="logo.png" alt="Логотип" class="logo-img"
+           onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+      <svg class="logo-svg" viewBox="0 0 64 64" fill="none" style="display:none">
+        <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4fc3f7"/><stop offset="100%" stop-color="#7c4dff"/></linearGradient></defs>
+        <ellipse cx="32" cy="43" rx="14" ry="11" fill="url(#lg)"/>
+        <ellipse cx="16" cy="31" rx="6" ry="8" transform="rotate(-22 16 31)" fill="url(#lg)"/>
+        <ellipse cx="26" cy="21" rx="6" ry="8" fill="url(#lg)"/>
+        <ellipse cx="38" cy="21" rx="6" ry="8" fill="url(#lg)"/>
+        <ellipse cx="48" cy="31" rx="6" ry="8" transform="rotate(22 48 31)" fill="url(#lg)"/>
+        <path d="M32 12v-8M28 6l4 4 4-4" stroke="#ffd54f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="logo-text"><b>Лапа Надежды</b><span>приют для собак</span></span>
+    </a>
+
+    <nav>
+      <a href="#about">О приюте</a>
+      <a href="#dogs">Наши собаки</a>
+      <a href="#help">Как помочь</a>
+      <a href="#support">Поддержка</a>
+    </nav>
+    <button id="accountBtn">Войти</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-badge">❄ Новогодний сбор открыт ❄</div>
+    <h1>Подари тепло —<br><span>подари дом</span></h1>
+    <p>«Лапа Надежды» — приют для собак, которым нужна твоя забота. Каждый хвост здесь ждёт своего человека. Стань им этой зимой.</p>
+    <div class="hero-actions">
+      <a href="#dogs" class="btn btn-primary">🐾 Взять собаку</a>
+      <a href="#help" class="btn btn-ghost">Помочь приюту</a>
+    </div>
+  </section>
+
+  <section id="about" style="padding-top:20px">
+    <div class="container">
+      <div class="stats">
+        <div class="stat"><div class="num">128</div><div class="lbl">собак в приюте</div></div>
+        <div class="stat"><div class="num">540</div><div class="lbl">обрели дом</div></div>
+        <div class="stat"><div class="num">9</div><div class="lbl">лет заботы</div></div>
+        <div class="stat"><div class="num">72</div><div class="lbl">волонтёра</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==== ПИТОМЦЫ — замените пути к фото ==== -->
+  <section id="dogs">
+    <div class="container">
+      <h2 class="section-title">Наши подопечные</h2>
+      <p class="section-sub">Каждый из них мечтает о тёплом доме и своей миске</p>
+      <div class="dogs-grid">
+
+        <div class="dog-card">
+          <div class="dog-photo">
+            <img src="dogs/reks.jpg" alt="Рекс"
+                 onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="dog-emoji-fallback">🐕</div>
+          </div>
+          <h3>Рекс</h3>
+          <div class="dog-meta">3 года · метис</div>
+          <p>Спокойный и преданный. Обожает долгие прогулки и уже знает команду «сидеть».</p>
+          <button class="btn btn-primary btn-small" onclick="applyDog('Рекс')">Взять</button>
+        </div>
+
+        <div class="dog-card">
+          <div class="dog-photo">
+            <img src="dogs/mila.jpg" alt="Мила"
+                 onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="dog-emoji-fallback">🐶</div>
+          </div>
+          <h3>Мила</h3>
+          <div class="dog-meta">1 год · дворняжка</div>
+          <p>Маленькая, но с характером. Любит играть в мяч и спать на подушках.</p>
+          <button class="btn btn-primary btn-small" onclick="applyDog('Мила')">Взять</button>
+        </div>
+
+        <div class="dog-card">
+          <div class="dog-photo">
+            <img src="dogs/bars.jpg" alt="Барс"
+                 onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="dog-emoji-fallback">🦮</div>
+          </div>
+          <h3>Барс</h3>
+          <div class="dog-meta">5 лет · овчарка</div>
+          <p>Надёжный друг и охранник. Отлично ладит с детьми и другими собаками.</p>
+          <button class="btn btn-primary btn-small" onclick="applyDog('Барс')">Взять</button>
+        </div>
+
+        <div class="dog-card">
+          <div class="dog-photo">
+            <img src="dogs/luna.jpg" alt="Луна"
+                 onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="dog-emoji-fallback">🐩</div>
+          </div>
+          <h3>Луна</h3>
+          <div class="dog-meta">2 года · пудель</div>
+          <p>Нежная и ласковая. Обожает внимание и всегда рада новым знакомствам.</p>
+          <button class="btn btn-primary btn-small" onclick="applyDog('Луна')">Взять</button>
+        </div>
+
+        <div class="dog-card">
+          <div class="dog-photo">
+            <img src="dogs/taison.jpg" alt="Тайсон"
+                 onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="dog-emoji-fallback">🐕‍🦺</div>
+          </div>
+          <h3>Тайсон</h3>
+          <div class="dog-meta">4 года · лабрадор</div>
+          <p>Энергичный и добрый. Идеальный компаньон для активных людей.</p>
+          <button class="btn btn-primary btn-small" onclick="applyDog('Тайсон')">Взять</button>
+        </div>
+
+        <div class="dog-card">
+          <div class="dog-photo">
+            <img src="dogs/bublik.jpg" alt="Бублик"
+                 onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="dog-emoji-fallback">🐾</div>
+          </div>
+          <h3>Бублик</h3>
+          <div class="dog-meta">1.5 года · метис</div>
+          <p>Весёлый непоседа. Любит всех и всё, особенно вкусняшки.</p>
+          <button class="btn btn-primary btn-small" onclick="applyDog('Бублик')">Взять</button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="help">
+    <div class="container">
+      <h2 class="section-title">Как помочь приюту</h2>
+      <p class="section-sub">Три простых способа подарить собаке счастье</p>
+      <div class="help-grid">
+        <div class="help-card" onclick="openHelpModal('take')">
+          <div class="help-icon">🏠</div>
+          <h3>Взять собаку</h3>
+          <p>Заберите питомца домой. Мы поможем с адаптацией и подскажем, как всё устроить.</p>
+          <span class="help-card-arrow">→</span>
+        </div>
+        <div class="help-card" onclick="openHelpModal('donate')">
+          <div class="help-icon">💝</div>
+          <h3>Пожертвовать</h3>
+          <p>Корм, лекарства, тёплые вещи — любой вклад помогает нашим хвостам пережить зиму.</p>
+          <span class="help-card-arrow">→</span>
+        </div>
+        <div class="help-card" onclick="openHelpModal('volunteer')">
+          <div class="help-icon">🤝</div>
+          <h3>Стать волонтёром</h3>
+          <p>Приходите гулять с собаками и помогать по хозяйству. Каждая минута — на вес золота.</p>
+          <span class="help-card-arrow">→</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="container">
+      <div class="ny-banner">
+        <h2>🎄 Новогодняя акция</h2>
+        <p>До 31 декабря мы удваиваем каждый ваш вклад: корм, лекарства и игрушки. Подарите хвостатым немного волшебства в этот Новый год!</p>
+        <a href="#support" class="btn btn-primary">Поддержать приют</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="support">
+    <div class="container">
+      <div class="support-box">
+        <h2>💬 Нужна помощь?</h2>
+        <p>Наша команда поддержки на связи каждый день с 9:00 до 21:00. Задайте любой вопрос — про адаптацию, документы или помощь приюту.</p>
+        <button class="btn btn-primary" onclick="toggleChat()">Написать в поддержку</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <a href="#" class="logo">
+      <img src="logo.png" alt="Логотип" class="logo-img"
+           onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+      <svg class="logo-svg" viewBox="0 0 64 64" fill="none" style="display:none">
+        <ellipse cx="32" cy="43" rx="14" ry="11" fill="#4fc3f7"/>
+        <ellipse cx="16" cy="31" rx="6" ry="8" transform="rotate(-22 16 31)" fill="#7c4dff"/>
+        <ellipse cx="26" cy="21" rx="6" ry="8" fill="#4fc3f7"/>
+        <ellipse cx="38" cy="21" rx="6" ry="8" fill="#7c4dff"/>
+        <ellipse cx="48" cy="31" rx="6" ry="8" transform="rotate(22 48 31)" fill="#4fc3f7"/>
+      </svg>
+      <span class="logo-text"><b>Лапа Надежды</b><span>приют для собак</span></span>
+    </a>
+    <div class="footer-copy">© 2025 Лапа Надежды. Сделано с ❤️ для хвостатых</div>
+    <div class="footer-links">
+      <a href="#about">О приюте</a>
+      <a href="#dogs">Собаки</a>
+      <a href="#support">Поддержка</a>
+    </div>
+  </div>
+</footer>
+
+<div class="modal-overlay" id="authModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeAuth()">✕</button>
+    <div id="authContent"></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="petModal">
+  <div class="modal modal-wide">
+    <button class="modal-close" onclick="closePetModal()">✕</button>
+    <h2 id="petModalTitle" style="font-size:22px;margin-bottom:8px">Заявка на питомца</h2>
+    <p style="color:var(--muted);font-size:13px;margin-bottom:22px">Заполните анкету — мы свяжемся с вами в течение 24 часов</p>
+    <form id="petForm">
+      <input type="hidden" id="petName" name="Питомец">
+      <label>ФИО *<input name="ФИО" required placeholder="Иванов Иван Иванович"></label>
+      <label>Возраст *<input name="Возраст" type="number" min="18" max="120" required placeholder="25"></label>
+      <label>Телефон *<input name="Телефон" type="tel" required placeholder="+7 900 000-00-00"></label>
+      <label>Email *<input name="Email" type="email" required placeholder="you@example.com"></label>
+      <label>Город *<input name="Город" required placeholder="Москва"></label>
+      <label>Адрес проживания *<input name="Адрес" required placeholder="ул. Пушкина, д. 1, кв. 1"></label>
+      <label>Жилищные условия *
+        <select name="Жильё" required>
+          <option value="">Выберите...</option>
+          <option>Своя квартира</option>
+          <option>Арендованная квартира</option>
+          <option>Свой дом</option>
+          <option>Другое</option>
+        </select>
+      </label>
+      <label>Другие питомцы в доме<textarea name="Другие_питомцы" rows="2" placeholder="Например: кот, 3 года, спокойный"></textarea></label>
+      <label>Опыт с животными<textarea name="Опыт" rows="2" placeholder="Расскажите о вашем опыте"></textarea></label>
+      <label>Почему хотите взять этого питомца? *<textarea name="Причина" rows="3" required placeholder="Расскажите о себе..."></textarea></label>
+      <button type="submit" class="btn btn-primary" id="petSubmitBtn">Отправить заявку</button>
+    </form>
+  </div>
+</div>
+
+<div class="help-modal-overlay" id="helpModal">
+  <div class="help-modal">
+    <button class="modal-close" onclick="closeHelpModal()">✕</button>
+    <div class="help-modal-icon" id="helpModalIcon">🏠</div>
+    <h2 id="helpModalTitle"></h2>
+    <p class="help-modal-sub" id="helpModalSub"></p>
+    <ul class="help-modal-list" id="helpModalList"></ul>
+    <button class="help-modal-btn" id="helpModalBtn"></button>
+  </div>
+</div>
+
+<button class="chat-fab" id="chatFab" onclick="toggleChat()">💬</button>
+<div class="chat-panel" id="chatPanel">
+  <div class="chat-header">
+    <div><b>Поддержка приюта</b><span class="online">онлайн</span></div>
+    <button onclick="toggleChat()">✕</button>
+  </div>
+  <div class="chat-messages" id="chatMessages"></div>
+  <form class="chat-input" id="chatForm" novalidate>
+    <input id="chatInput" placeholder="Напишите сообщение..." autocomplete="off">
+    <button type="submit">➤</button>
+  </form>
+</div>
+
+<div id="adminPanel">
+  <div class="admin-header">
+    <h2>🛠 Панель администратора</h2>
+    <button onclick="closeAdmin()">Выйти</button>
+  </div>
+  <div class="admin-wrap">
+    <div class="admin-tabs">
+      <button class="active" data-tab="messages" onclick="switchAdminTab('messages')">Сообщения в поддержку</button>
+      <button data-tab="applications" onclick="switchAdminTab('applications')">Заявки на питомцев</button>
+    </div>
+    <div id="adminContent"></div>
+  </div>
+</div>
+
+<script>
+/* ============ SNOW ============ */
+(function(){
+  const canvas = document.getElementById('snow');
+  if(!canvas) return;
+  const ctx = canvas.getContext('2d');
+  let W, H, flakes = [];
+  function resize(){ W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
+  window.addEventListener('resize', resize); resize();
+  function createFlakes(n){
+    flakes = [];
+    for(let i = 0; i < n; i++){
+      flakes.push({x: Math.random()*W, y: Math.random()*H, r: Math.random()*2.2+0.6, vy: Math.random()*1.2+0.4, vx: (Math.random()-0.5)*0.6, a: Math.random()*0.5+0.4, phase: Math.random()*Math.PI*2});
+    }
+  }
+  createFlakes(140);
+  function tick(){
+    ctx.clearRect(0, 0, W, H);
+    for(const f of flakes){
+      f.phase += 0.01;
+      f.x += f.vx + Math.sin(f.phase) * 0.35;
+      f.y += f.vy;
+      if(f.y > H + 5){ f.y = -5; f.x = Math.random()*W; }
+      if(f.x > W + 5) f.x = -5;
+      if(f.x < -5) f.x = W + 5;
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(255,255,255,' + f.a + ')';
+      ctx.fill();
+    }
+    requestAnimationFrame(tick);
+  }
+  tick();
+})();
+
+/* ============ GARLAND ============ */
+(function(){
+  const colors = ['#ff4d6d','#ffd54f','#4fc3f7','#4ade80','#7c4dff','#ff9f43'];
+  const garland = document.getElementById('garland');
+  if(!garland) return;
+  for(let i = 0; i < 30; i++){
+    const b = document.createElement('div');
+    b.className = 'bulb';
+    const c = colors[i % colors.length];
+    b.style.background = c; b.style.color = c;
+    b.style.animationDelay = (i * 0.12) + 's';
+    garland.appendChild(b);
+  }
+})();
+
+/* ============ SAFE STORAGE ============ */
+const memoryStore = {};
+function sGet(k){ try{ return localStorage.getItem(k); }catch(e){ return memoryStore[k] || null; } }
+function sSet(k, v){ try{ localStorage.setItem(k, v); return true; }catch(e){ memoryStore[k] = v; return false; } }
+function sDel(k){ try{ localStorage.removeItem(k); }catch(e){ delete memoryStore[k]; } }
+
+/* ============ TOAST ============ */
+function toast(msg){
+  const t = document.createElement('div');
+  t.className = 'toast';
+  t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(() => t.classList.add('show'), 10);
+  setTimeout(() => { t.classList.remove('show'); setTimeout(() => t.remove(), 300); }, 3500);
+}
+
+/* ============ HELPERS ============ */
+function escapeHtml(s){
+  return String(s).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+}
+function fmtTime(ts){
+  const d = new Date(ts);
+  return d.toLocaleString('ru-RU', {day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+}
+
+/* ============ EMAIL via FormSubmit.co ============ */
+const SUPPORT_EMAIL = 'httlolka@gmail.com';
+const FORM_ENDPOINT = 'https://formsubmit.co/ajax/' + SUPPORT_EMAIL;
+
+async function sendEmail(subject, data){
+  const formData = new FormData();
+  formData.append('_subject', subject);
+  formData.append('_template', 'table');
+  formData.append('_captcha', 'false');
+  Object.keys(data).forEach(key => formData.append(key, data[key]));
+  try {
+    const response = await fetch(FORM_ENDPOINT, {
+      method: 'POST',
+      body: formData,
+      headers: { 'Accept': 'application/json' },
+      referrerPolicy: 'origin'
+    });
+    const result = await response.json().catch(() => ({}));
+    return { ok: response.ok, result };
+  } catch(err){
+    console.error('sendEmail error:', err);
+    return { ok: false, error: err };
+  }
+}
+
+/* ============ AUTH ============ */
+function getUsers(){ try{ return JSON.parse(sGet('lapa_users')) || []; }catch(e){ return []; } }
+function saveUsers(u){ return sSet('lapa_users', JSON.stringify(u)); }
+function getUser(){ try{ return JSON.parse(sGet('lapa_user')); }catch(e){ return null; } }
+function setUser(u){ return sSet('lapa_user', JSON.stringify(u)); }
+function clearUser(){ sDel('lapa_user'); }
+
+let authMode = 'login';
+function openAuth(){ renderAuth(); document.getElementById('authModal').classList.add('open'); }
+function closeAuth(){ document.getElementById('authModal').classList.remove('open'); }
+function setAuthMode(m){ authMode = m; renderAuth(); }
+
+function renderAuth(){
+  const c = document.getElementById('authContent');
+  if(!c) return;
+  const user = getUser();
+  if(user){
+    const year = new Date(user.since).getFullYear();
+    c.innerHTML =
+      '<div class="profile">' +
+        '<div class="avatar">' + escapeHtml(user.name.charAt(0).toUpperCase()) + '</div>' +
+        '<h2>' + escapeHtml(user.name) + '</h2>' +
+        '<p class="muted">' + escapeHtml(user.email) + '</p>' +
+        '<div class="profile-stats"><div><b>0</b><span>заявок</span></div><div><b>0</b><span>сообщений</span></div><div><b>' + year + '</b><span>с нами с</span></div></div>' +
+        '<button class="btn btn-primary" type="button" id="logoutBtn">Выйти</button>' +
+      '</div>';
+    document.getElementById('logoutBtn').addEventListener('click', logout);
+    return;
+  }
+  c.innerHTML =
+    '<div class="auth-tabs">' +
+      '<button type="button" class="' + (authMode === 'login' ? 'active' : '') + '" data-mode="login">Вход</button>' +
+      '<button type="button" class="' + (authMode === 'register' ? 'active' : '') + '" data-mode="register">Регистрация</button>' +
+    '</div>' +
+    '<form id="authForm" novalidate>' +
+      '<h2>' + (authMode === 'login' ? 'С возвращением!' : 'Добро пожаловать!') + '</h2>' +
+      (authMode === 'register' ? '<label>Имя<input id="fName" required minlength="2" placeholder="Ваше имя"></label>' : '') +
+      '<label>Email<input type="email" id="fEmail" required placeholder="you@example.com"></label>' +
+      '<label>Пароль<input type="password" id="fPass" required minlength="4" placeholder="Минимум 4 символа"></label>' +
+      '<button class="btn btn-primary" type="submit">' + (authMode === 'login' ? 'Войти' : 'Зарегистрироваться') + '</button>' +
+    '</form>' +
+    '<p class="muted small">Нажимая кнопку, вы соглашаетесь с правилами приюта 🐾</p>';
+  c.querySelectorAll('.auth-tabs button').forEach(btn => btn.addEventListener('click', () => setAuthMode(btn.dataset.mode)));
+  const form = document.getElementById('authForm');
+  if(form) form.addEventListener('submit', handleAuth);
+}
+
+function handleAuth(e){
+  e.preventDefault();
+  try {
+    const emailEl = document.getElementById('fEmail');
+    const passEl = document.getElementById('fPass');
+    const email = emailEl.value.trim().toLowerCase();
+    const pass = passEl.value;
+    if(!email || !pass){ toast('Заполните email и пароль'); return; }
+    const users = getUsers();
+    if(authMode === 'register'){
+      const nameEl = document.getElementById('fName');
+      const name = nameEl.value.trim();
+      if(name.length < 2){ toast('Имя слишком короткое'); return; }
+      if(pass.length < 4){ toast('Пароль минимум 4 символа'); return; }
+      if(users.some(u => u.email === email)){ toast('Такой email уже зарегистрирован'); return; }
+      const user = { name, email, pass, since: Date.now() };
+      users.push(user); saveUsers(users); setUser(user);
+      closeAuth(); updateAccountBtn();
+      toast('Добро пожаловать, ' + name + '! 🎄');
+    } else {
+      const user = users.find(u => u.email === email && u.pass === pass);
+      if(!user){ toast('Неверный email или пароль'); return; }
+      setUser(user); closeAuth(); updateAccountBtn();
+      toast('С возвращением, ' + user.name + '! 🐾');
+    }
+  } catch(err){
+    console.error('handleAuth:', err);
+    toast('Ошибка. Попробуйте ещё раз.');
+  }
+}
+
+function logout(){ clearUser(); updateAccountBtn(); renderAuth(); closeAuth(); toast('Вы вышли из аккаунта'); }
+
+function updateAccountBtn(){
+  const btn = document.getElementById('accountBtn');
+  if(!btn) return;
+  const user = getUser();
+  if(user && user.name){
+    btn.classList.add('logged');
+    btn.innerHTML = '<span class="acc-avatar">' + escapeHtml(user.name.charAt(0).toUpperCase()) + '</span>' + escapeHtml(user.name);
+  } else {
+    btn.classList.remove('logged');
+    btn.textContent = 'Войти';
+  }
+}
+
+/* ============ PET APPLICATION ============ */
+function applyDog(name){
+  const user = getUser();
+  if(!user){
+    toast('Войдите в аккаунт, чтобы оставить заявку');
+    openAuth();
+    return;
+  }
+  document.getElementById('petName').value = name;
+  document.getElementById('petModalTitle').textContent = 'Заявка на питомца: ' + name;
+  const form = document.getElementById('petForm');
+  const emailInput = form.querySelector('[name="Email"]');
+  if(emailInput && !emailInput.value) emailInput.value = user.email || '';
+  document.getElementById('petModal').classList.add('open');
+}
+
+function closePetModal(){
+  document.getElementById('petModal').classList.remove('open');
+}
+
+document.getElementById('petForm').addEventListener('submit', async function(e){
+  e.preventDefault();
+  const btn = document.getElementById('petSubmitBtn');
+  const form = e.target;
+  const data = {};
+  new FormData(form).forEach((v, k) => data[k] = String(v).trim());
+  const petName = data['Питомец'] || 'Не указан';
+
+  if(!data['ФИО'] || !data['Телефон'] || !data['Email'] || !data['Причина']){
+    toast('Заполните обязательные поля');
+    return;
+  }
+
+  btn.disabled = true;
+  btn.textContent = 'Отправляем...';
+
+  const apps = JSON.parse(sGet('lapa_applications') || '[]');
+  apps.push({ pet: petName, data, ts: Date.now() });
+  sSet('lapa_applications', JSON.stringify(apps));
+
+  const { ok } = await sendEmail('Заявка на питомца: ' + petName, Object.assign({
+    'Тип': 'Заявка на питомца',
+    'Питомец': petName,
+    'Время': new Date().toLocaleString('ru-RU')
+  }, data));
+
+  btn.disabled = false;
+  btn.textContent = 'Отправить заявку';
+
+  if(ok){
+    toast('Заявка отправлена! Мы свяжемся с вами в течение 24 часов 🐾');
+  } else {
+    toast('Заявка сохранена. Письмо могло не уйти — попробуйте позже.');
+  }
+  closePetModal();
+  form.reset();
+});
+
+/* ============ CHAT ============ */
+const chatPanel = document.getElementById('chatPanel');
+const chatMessages = document.getElementById('chatMessages');
+const chatForm = document.getElementById('chatForm');
+const chatInput = document.getElementById('chatInput');
+
+function getChat(){ try{ return JSON.parse(sGet('lapa_chat') || '[]'); }catch(e){ return []; } }
+function saveChat(arr){ sSet('lapa_chat', JSON.stringify(arr)); }
+
+function renderChat(){
+  if(!chatMessages) return;
+  chatMessages.innerHTML = '';
+  const msgs = getChat();
+  if(msgs.length === 0){
+    addMsgToDOM('Здравствуйте! 🐾 Чем можем помочь?', 'bot', null);
+    return;
+  }
+  msgs.forEach(m => addMsgToDOM(m.text, m.who, m.ts));
+}
+
+function addMsgToDOM(text, who, ts){
+  const div = document.createElement('div');
+  div.className = 'msg ' + who;
+  const textNode = document.createElement('span');
+  textNode.textContent = text;
+  div.appendChild(textNode);
+  if(ts){
+    const time = document.createElement('span');
+    time.className = 'ts';
+    time.textContent = fmtTime(ts);
+    div.appendChild(time);
+  }
+  chatMessages.appendChild(div);
+  chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+
+function toggleChat(){
+  if(!chatPanel) return;
+  chatPanel.classList.toggle('open');
+  if(chatPanel.classList.contains('open')){
+    renderChat();
+    setTimeout(() => { try{ chatInput.focus(); }catch(e){} }, 150);
+  }
+}
+
+async function sendChatMessage(){
+  const text = chatInput.value.trim();
+  if(!text) return;
+  const ts = Date.now();
+  const msgs = getChat();
+  msgs.push({ who: 'user', text, ts });
+  saveChat(msgs);
+  addMsgToDOM(text, 'user', ts);
+  chatInput.value = '';
+
+  sendEmail('Сообщение в поддержку Лапа Надежды', {
+    'Тип': 'Сообщение в техподдержку',
+    'Сообщение': text,
+    'От пользователя': getUser() ? (getUser().name + ' <' + getUser().email + '>') : 'Гость',
+    'Время': new Date().toLocaleString('ru-RU')
+  }).then(({ ok }) => {
+    if(!ok) console.warn('Сообщение не удалось отправить на почту');
+  });
+
+  setTimeout(() => {
+    const reply = 'Спасибо! Ваше сообщение получено. Мы ответим на вашу почту в ближайшее время 🐾';
+    const m2 = getChat();
+    m2.push({ who: 'bot', text: reply, ts: Date.now() });
+    saveChat(m2);
+    addMsgToDOM(reply, 'bot', Date.now());
+  }, 800);
+}
+
+if(chatForm){
+  chatForm.addEventListener('submit', function(e){
+    e.preventDefault(); e.stopPropagation();
+    sendChatMessage();
+    return false;
+  });
+}
+
+/* ============ HELP MODALS ============ */
+const HELP_DATA = {
+  take: {
+    icon: '🏠',
+    title: 'Взять собаку из приюта',
+    sub: 'Пошаговый путь к новому другу',
+    items: [
+      'Онлайн-анкета — заполните заявку на понравившегося питомца',
+      'Знакомство — приезжайте в приют, пообщайтесь с собакой',
+      'Документы — паспорт и договор о передаче животного',
+      'Поддержка — поможем с адаптацией первые 30 дней',
+      'Бесплатно — никаких скрытых платежей, только любовь'
+    ],
+    btn: 'Выбрать собаку',
+    action: function(){
+      closeHelpModal();
+      setTimeout(function(){ document.getElementById('dogs').scrollIntoView({behavior:'smooth'}); }, 250);
+    }
+  },
+  donate: {
+    icon: '💝',
+    title: 'Помочь приюту',
+    sub: 'Каждый вклад — это сытый хвост и тёплый угол',
+    items: [
+      'Корм — сухой и влажный, для щенков и взрослых',
+      'Лекарства — вакцины, обработка, витамины',
+      'Вещи — пледы, подстилки, поводки, миски',
+      'Деньги — переводом на карту или по реквизитам',
+      'Транспорт — помогите довезти корм до приюта'
+    ],
+    btn: 'Написать в поддержку',
+    action: function(){ closeHelpModal(); setTimeout(toggleChat, 250); }
+  },
+  volunteer: {
+    icon: '🤝',
+    title: 'Стать волонтёром',
+    sub: 'Ваши руки и время — бесценны для нас',
+    items: [
+      'Прогулки с собаками — с 9:00 до 20:00 в любой день',
+      'Помощь по хозяйству — уборка, кормление, мытьё',
+      'Фотосессии — сделайте красивые фото для пристройства',
+      'Соцсети — рассказывайте о подопечных в своих аккаунтах',
+      'Перевозки — помогите довезти собаку к ветеринару'
+    ],
+    btn: 'Записаться волонтёром',
+    action: function(){ closeHelpModal(); setTimeout(toggleChat, 250); }
+  }
+};
+
+function openHelpModal(type){
+  const data = HELP_DATA[type];
+  if(!data) return;
+  document.getElementById('helpModalIcon').textContent = data.icon;
+  document.getElementById('helpModalTitle').textContent = data.title;
+  document.getElementById('helpModalSub').textContent = data.sub;
+  document.getElementById('helpModalList').innerHTML =
+    data.items.map(function(i){ return '<li>' + i + '</li>'; }).join('');
+  document.getElementById('helpModalBtn').textContent = data.btn;
+  document.getElementById('helpModalBtn').onclick = data.action;
+
+  const icon = document.getElementById('helpModalIcon');
+  icon.classList.remove('animate');
+  void icon.offsetWidth;
+  icon.classList.add('animate');
+
+  document.getElementById('helpModal').classList.add('open');
+}
+
+function closeHelpModal(){
+  const hm = document.getElementById('helpModal');
+  if(hm) hm.classList.remove('open');
+}
+
+(function(){
+  const hm = document.getElementById('helpModal');
+  if(hm){
+    hm.addEventListener('click', function(e){
+      if(e.target.id === 'helpModal') closeHelpModal();
+    });
+  }
+})();
+
+document.querySelectorAll('.help-card').forEach(function(card){
+  card.addEventListener('mousemove', function(e){
+    const rect = card.getBoundingClientRect();
+    card.style.setProperty('--mx', ((e.clientX - rect.left) / rect.width * 100) + '%');
+    card.style.setProperty('--my', ((e.clientY - rect.top) / rect.height * 100) + '%');
+  });
+});
+
+document.addEventListener('keydown', function(e){
+  if(e.key === 'Escape'){
+    closeHelpModal();
+    closeAuth();
+    closePetModal();
+  }
+});
+
+/* ============ ADMIN PANEL ============ */
+let adminTab = 'messages';
+function openAdmin(){ document.getElementById('adminPanel').classList.add('open'); renderAdmin(); }
+function closeAdmin(){ document.getElementById('adminPanel').classList.remove('open'); }
+function switchAdminTab(tab){
+  adminTab = tab;
+  document.querySelectorAll('.admin-tabs button').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  renderAdmin();
+}
+function renderAdmin(){
+  const c = document.getElementById('adminContent');
+  if(!c) return;
+  if(adminTab === 'messages'){
+    const msgs = getChat();
+    if(msgs.length === 0){
+      c.innerHTML = '<div class="admin-empty">Сообщений пока нет.</div>';
+      return;
+    }
+    c.innerHTML = '<div class="admin-list">' + msgs.map(function(m, i){
+      if(m.who === 'admin') return '<div class="admin-item" style="border-left:3px solid var(--green)"><div class="admin-item-head"><b>👑 Ответ администратора</b><span>' + fmtTime(m.ts) + '</span></div><div class="admin-item-body">' + escapeHtml(m.text) + '</div></div>';
+      if(m.who === 'user') return '<div class="admin-item"><div class="admin-item-head"><b>👤 Пользователь</b><span>' + fmtTime(m.ts) + '</span></div><div class="admin-item-body">' + escapeHtml(m.text) + '</div><div class="admin-reply"><input type="text" placeholder="Ваш ответ..." data-idx="' + i + '"><button onclick="adminReply(' + i + ')">Ответить</button></div></div>';
+      return '';
+    }).join('') + '</div>';
+  } else {
+    const apps = JSON.parse(sGet('lapa_applications') || '[]');
+    if(apps.length === 0){ c.innerHTML = '<div class="admin-empty">Заявок пока нет.</div>'; return; }
+    c.innerHTML = '<div class="admin-list">' + apps.map(function(a){
+      return '<div class="admin-item"><div class="admin-item-head"><b>🐾 ' + escapeHtml(a.pet) + '</b><span>' + fmtTime(a.ts) + '</span></div><div class="admin-item-body">' +
+        Object.keys(a.data).filter(function(k){ return k !== 'Питомец' && a.data[k]; }).map(function(k){ return '<b>' + escapeHtml(k) + ':</b> ' + escapeHtml(a.data[k]); }).join('<br>') +
+      '</div></div>';
+    }).join('') + '</div>';
+  }
+}
+function adminReply(idx){
+  const input = document.querySelector('.admin-reply input[data-idx="' + idx + '"]');
+  if(!input) return;
+  const text = input.value.trim();
+  if(!text) return;
+  const msgs = getChat();
+  msgs.push({ who: 'admin', text, ts: Date.now() });
+  saveChat(msgs);
+  renderAdmin();
+  toast('Ответ добавлен');
+}
+
+/* ============ INIT ============ */
+function init(){
+  updateAccountBtn();
+  const accountBtn = document.getElementById('accountBtn');
+  if(accountBtn) accountBtn.addEventListener('click', openAuth);
+  const authModal = document.getElementById('authModal');
+  if(authModal) authModal.addEventListener('click', e => { if(e.target.id === 'authModal') closeAuth(); });
+  const petModal = document.getElementById('petModal');
+  if(petModal) petModal.addEventListener('click', e => { if(e.target.id === 'petModal') closePetModal(); });
+
+  if(location.search.indexOf('admin=1') !== -1) openAdmin();
+}
+if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+else init();
+</script>
+</body>
+</html>
